@@ -2,6 +2,7 @@ import { useState } from "react";
 import MovieList from "../components/MovieList.jsx";
 import SearchBar from "../components/SearchBar.jsx";
 import AddMovieForm from "../components/AddMovieForm.jsx";
+import RandomMovieButton from "../components/RandomMovieButton.jsx";
 
 function HomePage({ movies, onAdd }) {
   const [onlyAvailable, setOnlyAvailable] = useState(false);
@@ -14,17 +15,21 @@ function HomePage({ movies, onAdd }) {
   const text = query.trim().toLowerCase();
 
   let shownMovies = movies;
+
   if (onlyAvailable) {
     shownMovies = shownMovies.filter(movie => movie.available);
   }
+
   if (genre !== "all") {
     shownMovies = shownMovies.filter(movie => movie.genre === genre);
   }
+
   if (text !== "") {
     shownMovies = shownMovies.filter(movie =>
       movie.title.toLowerCase().includes(text)
     );
   }
+
   shownMovies = [...shownMovies].sort(compareMovies);
 
   const isFiltered = onlyAvailable || genre !== "all" || text !== "";
@@ -33,9 +38,11 @@ function HomePage({ movies, onAdd }) {
     if (sortBy === "year") {
       return b.year - a.year;
     }
+
     if (sortBy === "title") {
       return a.title.localeCompare(b.title);
     }
+
     return b.rating - a.rating;
   }
 
@@ -54,6 +61,7 @@ function HomePage({ movies, onAdd }) {
       <section className="page__intro">
         <h1>הקטלוג</h1>
         <p>סרטים שכדאי לראות — הישנים הטובים והחדשים.</p>
+        <RandomMovieButton movies={movies} />
       </section>
 
       <MovieList title="הכי מדורגים" movies={topRated} />
@@ -67,12 +75,14 @@ function HomePage({ movies, onAdd }) {
           sortBy={sortBy}
           onSortChange={setSortBy}
         />
+
         <button
           className={onlyAvailable ? "btn btn--active" : "btn"}
           onClick={toggleAvailable}
         >
           רק זמינים לצפייה
         </button>
+
         {isFiltered && (
           <button className="btn" onClick={resetFilters}>
             ניקוי
