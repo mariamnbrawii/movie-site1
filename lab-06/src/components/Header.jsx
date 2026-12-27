@@ -9,16 +9,24 @@ function Header() {
           <span className="header__logo-mark">▶</span>
           CinemaClub
         </Link>
+
         <nav className="header__nav">
           <NavLink className="header__link" to="/">
             סרטים
           </NavLink>
+
           <NavLink className="header__link" to="/actors">
             שחקנים
           </NavLink>
+
+          <NavLink className="header__link" to="/genres">
+            ז'אנרים
+          </NavLink>
+
           <NavLink className="header__link" to="/my-list">
             הרשימה שלי
           </NavLink>
+
           <NavLink className="header__link" to="/about">
             אודות
           </NavLink>
