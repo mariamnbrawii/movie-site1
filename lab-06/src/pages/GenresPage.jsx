@@ -7,7 +7,7 @@ function GenresPage({ movies }) {
 
   const genres = firstMovies.map(movie => movie.genre);
 
-  return (
+   return (
     <>
       <section className="page__intro">
         <h1>ז'אנרים</h1>
