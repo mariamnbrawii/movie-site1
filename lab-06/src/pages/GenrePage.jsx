@@ -1,5 +1,7 @@
 import { Link, useParams } from "react-router";
 import MovieList from "../components/MovieList.jsx";
+import GenresNav from "../components/GenresNav.jsx";
+import RandomMovieButton from "../components/RandomMovieButton.jsx";
 
 function GenrePage({ movies }) {
   const { name } = useParams();
@@ -22,6 +24,8 @@ function GenrePage({ movies }) {
 
   return (
     <>
+      <GenresNav movies={movies} />
+
       <section className="page__intro">
         <Link className="back-link" to="/genres">
           חזרה לכל הז'אנרים
@@ -37,6 +41,10 @@ function GenrePage({ movies }) {
       </section>
 
       <MovieList movies={genreMovies} />
+
+      <div className="toolbar">
+        <RandomMovieButton movies={genreMovies} />
+      </div>
     </>
   );
 }
